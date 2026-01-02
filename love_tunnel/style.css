@@ -1,0 +1,373 @@
+:root {
+    --neon-pink: #ff00ff;
+    --neon-purple: #bd00ff;
+    --neon-blue: #00ffff;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #050010;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    touch-action: none;
+}
+
+/* Background Canvas */
+#starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* 3D Scene */
+#scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    perspective: 800px;
+    perspective-origin: 50% 50%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#tunnel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+}
+
+.tunnel-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+    pointer-events: auto; /* Allow clicking items */
+    cursor: pointer;
+}
+
+/* Vignette Overlay */
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 30%, #050010 120%);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Back Envelope Button */
+.back-envelope {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 200;
+    text-decoration: none;
+    animation: float 3s ease-in-out infinite;
+    cursor: pointer;
+}
+
+.envelope-body {
+    width: 60px;
+    height: 40px;
+    background: #ff69b4;
+    position: relative;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 15px var(--neon-pink);
+    transition: transform 0.3s ease;
+}
+
+.envelope-body:hover {
+    transform: scale(1.1);
+}
+
+.envelope-body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-top: 20px solid rgba(255, 255, 255, 0.3);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-top: 25px solid #ff1493;
+    transform-origin: top;
+    transition: transform 0.5s;
+}
+
+.back-envelope:hover .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-content {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+    z-index: 2;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Music Control Button */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 200;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 105, 180, 0.2);
+    border: 2px solid #ff69b4;
+    color: #ff69b4;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+}
+
+.music-control:hover {
+    background: rgba(255, 105, 180, 0.4);
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+}
+
+.music-control.playing {
+    background: #ff69b4;
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+    animation: pulse-music 2s infinite;
+}
+
+@keyframes pulse-music {
+    0% { box-shadow: 0 0 0 0 rgba(255, 105, 180, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 105, 180, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 105, 180, 0); }
+}
+
+/* Tunnel Items */
+.polaroid {
+    width: 150px;
+    height: 180px;
+    background: white;
+    padding: 10px 10px 30px 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    transform-origin: center;
+    backface-visibility: hidden;
+    /* Optional: Add a subtle texture or grain */
+}
+
+.polaroid-inner {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #eee;
+}
+
+.polaroid-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.love-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    white-space: nowrap;
+}
+
+.love-text span {
+    display: inline-block;
+    transition: transform 0.5s, opacity 0.5s, filter 0.5s;
+}
+
+.heart-particle {
+    font-size: 2rem;
+    color: #ff0066;
+    text-shadow: 0 0 10px #ff0066;
+}
+
+/* Modal */
+.photo-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.photo-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 3rem;
+    cursor: pointer;
+    z-index: 1001;
+    transition: transform 0.3s;
+}
+
+.close-btn:hover {
+    transform: rotate(90deg) scale(1.1);
+    color: #ff69b4;
+}
+
+.modal-content {
+    perspective: 1000px;
+    width: 300px;
+    height: 400px;
+    max-width: 90vw;
+    max-height: 80vh;
+}
+
+.modal-polaroid-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.modal-polaroid-container.flipped {
+    transform: rotateY(180deg);
+}
+
+.modal-polaroid {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+}
+
+.modal-polaroid-front, .modal-polaroid-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 5px;
+    background: white;
+    padding: 15px 15px 50px 15px;
+    box-shadow: 0 0 50px rgba(255, 105, 180, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-polaroid-back {
+    transform: rotateY(180deg);
+    background: #fdfdfd;
+    padding: 30px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    background-image: radial-gradient(#e6e6e6 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.modal-polaroid-inner {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+#modal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.flip-hint {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    font-size: 0.8rem;
+    color: #666;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.note-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: space-between;
+}
+
+.note-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #ff1493;
+    margin-bottom: 20px;
+}
+
+.note-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #333;
+    line-height: 1.6;
+    flex-grow: 1;
+    overflow-y: auto;
+    max-height: 200px;
+}
+
+.note-footer {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    color: #888;
+    margin-top: 20px;
+}
